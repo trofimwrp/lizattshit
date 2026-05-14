@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-mono: "Fira Code", monospace;
+  --font-display: "Space Grotesk", sans-serif;
+  --color-brand-red: #ff003c;
+  --color-pink-deep: #ff4d6d;
+  --color-pink-soft: #ffb3c1;
+  --bg: #090505;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: white;
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+}
+
+#root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Scanline overlay */
+.scanline {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.06) 3px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+  animation: scanline-scroll 12s linear infinite;
+}
+
+@keyframes scanline-scroll {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 100px; }
+}
+
+/* Terminal cursor blink */
+.terminal-cursor::after {
+  content: "▊";
+  color: var(--color-pink-deep);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Glow text */
+.glow-text {
+  text-shadow:
+    0 0 8px rgba(255, 77, 109, 0.7),
+    0 0 20px rgba(255, 77, 109, 0.3);
+}
+
+/* Heartbeat pulse for the heart container */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.04); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.02); }
+  56%       { transform: scale(1); }
+}
+
+.heartbeat {
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+/* Fade in */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fade-in 0.6s ease forwards;
+}
+
+/* Button */
+.decrypt-btn {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: white;
+  border: 1.5px solid var(--color-pink-deep);
+  background: transparent;
+  padding: 12px 28px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.decrypt-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-brand-red);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.decrypt-btn:active::before {
+  opacity: 0.25;
+}
+
+.decrypt-btn:hover {
+  box-shadow: 0 0 18px rgba(255, 0, 60, 0.45);
+  background: rgba(255, 0, 60, 0.08);
+}
