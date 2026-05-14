@@ -1,9 +1,14 @@
 import { useState, useEffect } from 'react'
 
 const LINES = [
-  '[система] Инициализация heart.PROTOCOL_v2.0...',
-  '> Поиск получателей...',
-  '> Один зашифрованный пакет найден для вас.',
+  'Дёргаем за ниточки',
+  '> Щекочем подмышечки',
+  '> Облизываем пальчики',
+  '> Елизовета',
+  '> только сегодня',
+  '> специально для вас',
+  '> найденный зашифрованный',
+  '> файл !!!'
 ]
 
 export default function LandingScreen({ onDecrypt }) {
@@ -86,7 +91,7 @@ export default function LandingScreen({ onDecrypt }) {
             className="decrypt-btn"
             onClick={e => { e.stopPropagation(); onDecrypt() }}
           >
-            🔒&nbsp;&nbsp;Расшифровать
+            🔒&nbsp;&nbsp;ПОКАЗАТЬ
           </button>
           <p style={{
             marginTop: 14,
@@ -95,7 +100,7 @@ export default function LandingScreen({ onDecrypt }) {
             color: 'rgba(255,255,255,0.3)',
             letterSpacing: '0.04em',
           }}>
-            (или просто нажмите куда угодно)
+            (Жми)
           </p>
         </div>
       )}

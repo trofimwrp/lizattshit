@@ -1,13 +1,51 @@
 import { useState, useEffect } from 'react'
 
 const PHRASES = [
-  'я люблю тебя лиза',
-  'люблю тебя',
-  'я люблю тебя',
-  'лиза ♥',
-  'я люблю тебя лиза',
-  'я люблю тебя',
-  'люблю',
+  'пенис',
+  'хуй',
+  'залупа',
+  'щекотун ♥',
+  'шланг',
+  'пипетка',
+  'заглотыш',
+  "ванька-встанька",
+  "член",
+  "нефритовый стержень",
+  "мужское достоинство",
+  "писюн",
+  "двадцать первый палец",
+  "щекотун",
+  "мужской половой орган",
+  "мужской член",
+  "писька",
+  "корень жизни",
+  "достоинство",
+  "причинное место",
+  "мужской орган",
+  "семяпровод",
+  "детородный орган",
+  "кукан",
+  "ствол",
+  "причиндал",
+  "пипка",
+  "болт",
+  "хер",
+  "хрен",
+  "пипетка",
+  "балун",
+  "торчило",
+  "пинус",
+  "конец",
+  "шишка",
+  "елдык",
+  "жила подпупная",
+  "пожарник",
+  "уд",
+  "убивец",
+  "сюнька",
+  "крайняя плоть",
+  "кила",
+  "хобби",
 ]
 
 // Depth colors — bright center, dim edges
@@ -38,9 +76,11 @@ function rng32(seed) {
   }
 }
 
+const MAX_DELAY = 10000  // элементы появляются в течение 10 секунд
+
 function buildItems() {
-  const COLS = 36
-  const ROWS = 32
+  const COLS = 16
+  const ROWS = 14
   const rand = rng32(42)
   const items = []
 
@@ -48,7 +88,6 @@ function buildItems() {
     for (let c = 0; c < COLS; c++) {
       const xBase = -X_HALF + (c / (COLS - 1)) * X_HALF * 2
       const yBase = Y_BOT  + (r / (ROWS - 1)) * (Y_TOP - Y_BOT)
-      // small jitter so it doesn't look like a rigid grid
       const jx = (rand() - 0.5) * (X_HALF * 2 / COLS) * 0.38
       const jy = (rand() - 0.5) * ((Y_TOP - Y_BOT) / ROWS) * 0.38
       const x = xBase + jx
@@ -56,11 +95,10 @@ function buildItems() {
 
       if (!inside(x, y)) continue
 
-      // map to container pixels: y flipped (screen y goes down)
       const sx = CW / 2 + x * SCALE
       const sy = (Y_TOP - y) * SCALE
 
-      const delay    = rand() * 4400
+      const delay    = rand() * MAX_DELAY
       const phrase   = PHRASES[Math.floor(rand() * PHRASES.length)]
       const dist     = Math.sqrt(x * x + y * y)
       const colors   = (dist < 0.65 || rand() > 0.45) ? BRIGHT : DIM
@@ -84,10 +122,10 @@ export default function HeartScene() {
 
   useEffect(() => {
     const timers = ITEMS.map(({ delay }) =>
-      setTimeout(() => setCount(c => c + 1), delay + 80)
+      setTimeout(() => setCount(c => c + 1), delay + 160)
     )
-    const t1 = setTimeout(() => setPulsing(true),    4600)
-    const t2 = setTimeout(() => setShowMessage(true), 5300)
+    const t1 = setTimeout(() => setPulsing(true),     MAX_DELAY + 500)
+    const t2 = setTimeout(() => setShowMessage(true), MAX_DELAY + 900)
     return () => { timers.forEach(clearTimeout); clearTimeout(t1); clearTimeout(t2) }
   }, [])
 
@@ -151,14 +189,14 @@ export default function HeartScene() {
           }}>
             <p style={{
               fontFamily: 'var(--font-display)',
-              fontSize: 24,
+              fontSize: 16,
               fontWeight: 700,
               color: 'white',
               textShadow: '0 0 28px rgba(255,255,255,0.45)',
               letterSpacing: '-0.02em',
               textAlign: 'center',
             }}>
-              огромный пенис
+              НЕВЕРОЯТНО ОГНОМНЫЙ ТИТАНИЧЕСКИЙ ХУЙ ВМЕСТО ЛЕВОЙ НОГИ
             </p>
           </div>
         )}
